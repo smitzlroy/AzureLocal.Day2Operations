@@ -1,0 +1,29 @@
+# PowerShell
+*.ps1xml.bak
+
+# Build / packaging
+output/
+publish/
+*.nupkg
+
+# Pester
+TestResults*.xml
+test-results-*.xml
+coverage.xml
+
+# Editors
+.vs/
+.vscode/*.local.json
+*.swp
+~*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local secrets — should never be committed, this is belt-and-braces
+.env
+.env.*
+secrets/
+*.secret
+psgallery.key

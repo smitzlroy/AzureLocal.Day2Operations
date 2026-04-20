@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a new cmdlet or behaviour
+labels: [enhancement, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [`docs/SPEC.md`](../docs/SPEC.md) §4 (out of scope) before opening a feature request. If your idea is on that list, the answer is no — please don't open the issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve
+      description: Describe the customer pain, not the implementation. "I want to patch a fleet of clusters without writing a runbook" is good. "Add a -Fleet flag to X" is not.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed cmdlet or behaviour
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which milestone do you think this fits
+      description: See [ROADMAP.md](../docs/ROADMAP.md). If it doesn't fit any, say so.
+      options:
+        - M1 - single-node maintenance
+        - M2 - whole-cluster orchestration
+        - M3 - fleet operations
+        - M4 - certificate operations
+        - M5+ - post-1.0
+        - Doesn't fit any current milestone
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you have tried instead
+      description: Existing tools, manual workflows, scripts. Helps us judge the gap.
+    validations:
+      required: false

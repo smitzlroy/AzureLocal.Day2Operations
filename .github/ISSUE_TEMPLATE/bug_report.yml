@@ -1,0 +1,63 @@
+name: Bug report
+description: A cmdlet behaves incorrectly or crashes
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. Please complete the fields below — incomplete reports are likely to be closed without action.
+  - type: input
+    id: version
+    attributes:
+      label: Module version
+      description: Output of `(Get-Module AzureLocal.Day2Operations).Version`
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: psversion
+    attributes:
+      label: PowerShell version
+      description: Output of `$PSVersionTable.PSVersion`
+      placeholder: 5.1.22621
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where are you running the cmdlet
+      options:
+        - On an Azure Local node
+        - From a workstation against an Azure Local cluster
+        - In CI / automation
+        - Somewhere else
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal cmdlet invocation, ideally with `-Verbose`. Redact any secrets.
+      render: powershell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full error output. Use a code block.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment context
+      description: Azure Local version, AKS Arc version, single-node vs cluster, gateway vs direct.
+    validations:
+      required: false

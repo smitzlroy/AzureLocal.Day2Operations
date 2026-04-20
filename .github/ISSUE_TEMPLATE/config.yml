@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/smitzlroy/AzureLocal.Day2Operations/discussions
+    about: For questions, ideas, or design discussions, please open a Discussion instead of an Issue.
+  - name: Security report
+    url: https://github.com/smitzlroy/AzureLocal.Day2Operations/blob/main/SECURITY.md
+    about: Do not open public issues for security reports. See SECURITY.md.

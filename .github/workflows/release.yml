@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish to PSGallery and GitHub Releases
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tag matches manifest version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}" -replace '^v',''
+          $manifest = Test-ModuleManifest .\src\AzureLocal.Day2Operations.psd1
+          if ($manifest.Version.ToString() -ne $tag) {
+            Write-Host "::error::Tag $tag does not match manifest version $($manifest.Version)"
+            exit 1
+          }
+      - name: Stage module
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'AzureLocal.Day2Operations'
+          New-Item $stage -ItemType Directory -Force | Out-Null
+          Copy-Item .\src\* $stage -Recurse -Force
+      - name: Publish to PSGallery
+        shell: pwsh
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'AzureLocal.Day2Operations'
+          Publish-Module -Path $stage -NuGetApiKey $env:PSGALLERY_API_KEY -ErrorAction Stop
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
